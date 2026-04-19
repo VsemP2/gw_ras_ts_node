@@ -2,6 +2,7 @@ import { MigrationService } from '@/core/orm/MigrationService';
 import { ReferenceSimpleValueModel } from '@/modules/ras/gw_reference_simple_value';
 import { RasAccessControlModel } from '@/modules/ras/ras_access_control';
 import { RasNavigationManifestModel } from '@/modules/ras/ras_navigation_manifest';
+import { ReferenceNavBlueprintModel } from '@/modules/ras/gw_nav_blueprint';
 import { LvlOrganisationModel } from '@/modules/gw/lvl_organisation';
 import { SeedService } from '@/core/orm/SeedService'
 import { BackupService } from '@/core/orm/BackupService';
@@ -54,7 +55,8 @@ export class RasPrompt {
             'ras_navigation_manifest', // Удаляем в порядке зависимости (сначала те, где FK)
             'lvl_organisation',
             'ras_access_control',
-            'gw_reference_simple_value'
+            'gw_reference_simple_value',
+            'gw_nav_blueprint'
           ];
 
           for (const table of tablesToDrop) {
@@ -72,7 +74,8 @@ export class RasPrompt {
             ReferenceSimpleValueModel,
             RasAccessControlModel, // права доступа
             LvlOrganisationModel,
-            RasNavigationManifestModel
+            RasNavigationManifestModel,
+            ReferenceNavBlueprintModel
           ];
 
           for (const model of coreModels) {
@@ -89,7 +92,8 @@ export class RasPrompt {
             'gw_reference_simple_value', 
             'ras_access_control',
             'lvl_organisation',
-            'ras_navigation_manifest'
+            'ras_navigation_manifest',
+            'gw_nav_blueprint'
           ];
           await SeedService.installBranch('init', tablesToSeed);
           console.log(colors.cyan('✅ Seeding finished.'));
